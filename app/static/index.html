@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Autonomous Intelligence Engine | Vector Database Chatbot</title>
+    <meta name="description" content="Production Retrieval-Augmented Generation Chatbot powered by ChromaDB vector database and high-performance semantic search.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Controls -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <div class="brand-title">
+                    <h2>RAG Core</h2>
+                    <span class="badge">Vector AI v1.0</span>
+                </div>
+            </div>
+
+            <!-- Knowledge Base Status Stats -->
+            <div class="stat-card" id="stats-card">
+                <div class="stat-header">
+                    <i class="fa-solid fa-database"></i> Vector Index
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-docs">0</span>
+                        <span class="stat-label">Documents</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-chunks">0</span>
+                        <span class="stat-label">Vector Chunks</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="section-container">
+                <h3 class="section-title"><i class="fa-solid fa-cloud-arrow-up"></i> Document Ingestion</h3>
+                <div class="drop-zone" id="drop-zone">
+                    <i class="fa-solid fa-file-pdf drop-icon"></i>
+                    <p class="drop-text">Drag & Drop PDF, TXT, MD, CSV files</p>
+                    <span class="drop-sub">or click to browse local storage</span>
+                    <input type="file" id="file-input" accept=".pdf,.txt,.md,.csv" hidden>
+                </div>
+                
+                <div class="hyperparams-box">
+                    <div class="param-group">
+                        <label for="chunk-size-input">Chunk Size (chars)</label>
+                        <input type="number" id="chunk-size-input" value="600" min="200" max="2000" step="100">
+                    </div>
+                    <div class="param-group">
+                        <label for="chunk-overlap-input">Overlap (chars)</label>
+                        <input type="number" id="chunk-overlap-input" value="100" min="0" max="500" step="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document List -->
+            <div class="section-container doc-section">
+                <div class="doc-header">
+                    <h3 class="section-title"><i class="fa-solid fa-folder-open"></i> Knowledge Base</h3>
+                    <button class="btn-icon" id="btn-refresh-docs" title="Refresh Documents"><i class="fa-solid fa-rotate"></i></button>
+                </div>
+                <div class="doc-list" id="doc-list">
+                    <div class="empty-state">No documents indexed yet.</div>
+                </div>
+            </div>
+
+            <!-- System Footer -->
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot active"></span> ChromaDB Connected
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Chat Panel -->
+        <main class="chat-workspace">
+            <header class="workspace-header">
+                <div class="header-info">
+                    <h1>Retrieval-Augmented Chatbot</h1>
+                    <p>Semantic search over indexed vector spaces with citation synthesis</p>
+                </div>
+                <div class="header-controls">
+                    <div class="top-k-selector">
+                        <label for="top-k-select"><i class="fa-solid fa-filter"></i> Top-K Retrieval:</label>
+                        <select id="top-k-select">
+                            <option value="2">2 Chunks</option>
+                            <option value="4" selected>4 Chunks</option>
+                            <option value="6">6 Chunks</option>
+                        </select>
+                    </div>
+                    <button class="btn-secondary" id="btn-clear-chat"><i class="fa-solid fa-broom"></i> Clear Stream</button>
+                </div>
+            </header>
+
+            <!-- Chat Message Feed -->
+            <div class="chat-feed" id="chat-feed">
+                <!-- Welcome Card -->
+                <div class="welcome-banner" id="welcome-banner">
+                    <div class="welcome-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h2>Welcome to RAG Intelligence Engine</h2>
+                    <p>Upload your research papers, documentation, or notes on the left panel to build your custom vector knowledge base.</p>
+                    <div class="quick-prompts">
+                        <button class="prompt-chip" data-query="What are the key concepts documented in the uploaded files?">
+                            <i class="fa-regular fa-lightbulb"></i> Summarize key concepts
+                        </button>
+                        <button class="prompt-chip" data-query="Extract main takeaways and action items from the knowledge base.">
+                            <i class="fa-solid fa-list-check"></i> Extract main takeaways
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="chat-input-area">
+                <form id="chat-form" class="input-form">
+                    <div class="input-wrapper">
+                        <textarea id="chat-input" placeholder="Ask any question about your indexed documents..." rows="1"></textarea>
+                        <button type="submit" id="btn-send" class="btn-send" title="Send Query">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
